@@ -1,0 +1,260 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@plugin "@tailwindcss/typography";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+  --color-card-border: hsl(var(--card-border));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+  --color-popover-border: hsl(var(--popover-border));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --font-sans: var(--app-font-sans);
+  --font-serif: var(--app-font-serif);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --shadow-float: 0 25px 50px -12px rgba(0,0,0,0.5), 0 0 0 1px hsl(var(--border));
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.3), 0 0 0 1px hsl(var(--border));
+  --shadow-glow: 0 0 40px hsl(var(--accent) / 0.15);
+}
+
+/* ─── Single Premium Dark Theme (Navy / Cream) ─── */
+:root {
+  /* Navy dark background #1b2b41 */
+  --background: 213 40% 18%;
+  /* Warm cream text #dec8a4 */
+  --foreground: 38 48% 76%;
+
+  /* Card surface #212f47 */
+  --card: 213 38% 21%;
+  --card-foreground: 38 48% 76%;
+  --card-border: 213 34% 27%;
+
+  --popover: 213 38% 21%;
+  --popover-foreground: 38 48% 76%;
+  --popover-border: 213 34% 27%;
+
+  /* Primary uses cream on navy */
+  --primary: 38 48% 76%;
+  --primary-foreground: 213 40% 12%;
+
+  /* Secondary is a mid-navy */
+  --secondary: 213 35% 26%;
+  --secondary-foreground: 38 48% 76%;
+
+  /* Muted surfaces */
+  --muted: 213 35% 23%;
+  --muted-foreground: 213 20% 55%;
+
+  /* Gold accent #c9a870 */
+  --accent: 38 49% 61%;
+  --accent-foreground: 213 40% 12%;
+
+  --destructive: 0 62% 55%;
+  --destructive-foreground: 38 48% 90%;
+
+  --border: 213 32% 27%;
+  --input: 213 32% 27%;
+  --ring: 38 49% 61%;
+
+  --radius: 0.75rem;
+  --app-font-sans: 'Inter', 'Tajawal', sans-serif;
+  --app-font-serif: 'Playfair Display', 'Tajawal', serif;
+}
+
+@layer base {
+  * {
+    @apply border-border box-border;
+  }
+  html {
+    min-width: 320px;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--app-font-sans);
+    min-width: 320px;
+    overflow-x: hidden;
+  }
+
+  /* Cursor affordances */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  a,
+  select,
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled,
+  [aria-disabled="true"] {
+    cursor: not-allowed;
+  }
+  input, textarea {
+    cursor: text;
+  }
+
+  img, svg, video, canvas { max-width: 100%; }
+
+  /* Arabic gets Tajawal, English gets Inter + Playfair for headings */
+  :lang(ar) {
+    font-family: 'Tajawal', sans-serif;
+  }
+  :lang(en) {
+    font-family: 'Inter', sans-serif;
+  }
+
+  h1, h2, h3, .font-serif {
+    font-family: var(--app-font-serif);
+  }
+  :lang(ar) h1,
+  :lang(ar) h2,
+  :lang(ar) h3,
+  :lang(ar) .font-serif {
+    font-family: 'Tajawal', sans-serif;
+  }
+
+  /* Subtle grid overlay for depth */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background-image:
+      linear-gradient(hsl(213 32% 27% / 0.3) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(213 32% 27% / 0.3) 1px, transparent 1px);
+    background-size: 48px 48px;
+    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%);
+    opacity: 0.4;
+  }
+
+  /* Focus visible */
+  :focus-visible {
+    outline: 2px solid hsl(var(--accent));
+    outline-offset: 2px;
+  }
+}
+
+@layer utilities {
+  .safe-wrap { overflow-wrap: anywhere; }
+  .text-balance { text-wrap: balance; }
+
+  .demo-responsive input,
+  .demo-responsive select,
+  .demo-responsive textarea { max-width: 100%; }
+
+  @media (max-width: 640px) {
+    .demo-responsive input,
+    .demo-responsive select,
+    .demo-responsive textarea { font-size: 16px; }
+    .demo-responsive .overflow-x-auto {
+      overscroll-behavior-inline: contain;
+      -webkit-overflow-scrolling: touch;
+    }
+  }
+
+  /* Font families */
+  .font-serif { font-family: var(--app-font-serif); }
+  .font-sans  { font-family: var(--app-font-sans); }
+
+  /* 3D perspective utilities */
+  .perspective-800  { perspective: 800px; }
+  .perspective-1200 { perspective: 1200px; }
+  .preserve-3d      { transform-style: preserve-3d; }
+  .backface-hidden  { backface-visibility: hidden; }
+
+  /* Gradient text */
+  .text-gradient {
+    background: linear-gradient(135deg, hsl(var(--foreground)), hsl(var(--accent)));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Glow effect */
+  .glow-accent {
+    box-shadow: 0 0 30px hsl(var(--accent) / 0.25), 0 0 60px hsl(var(--accent) / 0.1);
+  }
+
+  /* Glass morphism */
+  .glass {
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid hsl(var(--border) / 0.5);
+  }
+
+  /* Noise texture overlay */
+  .noise-overlay::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Animated gradient mesh for hero */
+  .gradient-mesh {
+    background:
+      radial-gradient(ellipse at 20% 50%, hsl(var(--accent) / 0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 80% 20%, hsl(213 60% 35% / 0.15) 0%, transparent 60%),
+      radial-gradient(ellipse at 60% 80%, hsl(var(--accent) / 0.05) 0%, transparent 60%);
+  }
+
+  /* Pulse animation for live indicators */
+  .pulse-dot {
+    @apply w-2 h-2 rounded-full bg-accent relative;
+  }
+  .pulse-dot::after {
+    content: '';
+    @apply absolute inset-0 rounded-full bg-accent animate-ping opacity-75;
+  }
+
+  /* Demo badge */
+  .demo-badge {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-semibold text-accent;
+  }
+
+  /* Scroll animation helpers */
+  .reveal-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

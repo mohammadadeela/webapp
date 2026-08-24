@@ -1,0 +1,11 @@
+const column = () => { const api: any = {}; for (const key of ["primaryKey","notNull","unique","default","defaultNow","references","array"]) api[key] = () => api; api.$type = () => api; return api; };
+export const pgTable = (_name: string, fields: any) => ({ ...fields });
+export const text = column;
+export const serial = column;
+export const integer = column;
+export const boolean = column;
+export const timestamp = column;
+export const numeric = column;
+export const jsonb = column;
+export const uniqueIndex = () => ({ on: () => ({}) });
+export const index = uniqueIndex;

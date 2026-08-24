@@ -1,0 +1,14 @@
+node_modules
+dist/
+public/aiwebvideo/
+public/lucerne/
+.vercel/
+.env
+.env.*
+!.env.example
+*.local
+*.log
+*.tsbuildinfo
+*.zip
+.DS_Store
+Thumbs.db
